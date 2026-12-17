@@ -60,6 +60,8 @@ const TOPIC_MAP: Record<string, string> = {
   MembershipRotated: "MembershipRotated",
   ThresholdUpdated: "ThresholdUpdated",
   ActionTtlUpdated: "ActionTtlUpdated",
+  Wrapped: "Wrapped",
+  Unwrapped: "Unwrapped",
 };
 
 export interface IndexerConfig {
@@ -119,6 +121,8 @@ export async function processEvents(
     if (config.timelockAddress) contractIds.push(config.timelockAddress);
     if (config.convictionVotingAddress) contractIds.push(config.convictionVotingAddress);
     if (config.signalAnchorAddress) contractIds.push(config.signalAnchorAddress);
+    if (config.treasuryStrategiesAddress)
+      contractIds.push(config.treasuryStrategiesAddress);
     if (config.optimisticGovernorAddress)
       contractIds.push(config.optimisticGovernorAddress);
     if (config.voteEscrowAddress) contractIds.push(config.voteEscrowAddress);
@@ -256,10 +260,12 @@ export async function processEvents(
           switch (eventType) {
             case "deposit":
             case "Deposit":
+            case "Wrapped":
               await handleWrapperDeposit(event, topics);
               break;
             case "withdraw":
             case "Withdraw":
+            case "Unwrapped":
               await handleWrapperWithdraw(event, topics);
               break;
             case "DelegateChanged":

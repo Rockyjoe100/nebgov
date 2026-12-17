@@ -35,6 +35,7 @@ const OPTIMISTIC_GOVERNOR_ADDRESS =
 const VOTE_ESCROW_ADDRESS = process.env.VOTE_ESCROW_ADDRESS ?? "";
 const GUARDIAN_COUNCIL_ADDRESS =
   process.env.GUARDIAN_COUNCIL_ADDRESS ?? "";
+const VOTING_REWARDS_ADDRESS = process.env.VOTING_REWARDS_ADDRESS ?? "";
 const TREASURY_SIMULATION_ACCOUNT =
   process.env.TREASURY_SIMULATION_ACCOUNT ?? "";
 const NETWORK_PASSPHRASE =
@@ -59,6 +60,7 @@ export const INDEXED_CONTRACTS = {
   OPTIMISTIC_GOVERNOR_ADDRESS,
   VOTE_ESCROW_ADDRESS,
   GUARDIAN_COUNCIL_ADDRESS,
+  VOTING_REWARDS_ADDRESS,
 };
 
 for (const [name, address] of Object.entries(INDEXED_CONTRACTS)) {
@@ -130,6 +132,7 @@ async function runIndexer(): Promise<void> {
     optimisticGovernorAddress: OPTIMISTIC_GOVERNOR_ADDRESS,
     voteEscrowAddress: VOTE_ESCROW_ADDRESS,
     guardianCouncilAddress: GUARDIAN_COUNCIL_ADDRESS,
+    votingRewardsAddress: VOTING_REWARDS_ADDRESS,
     treasuryStateReader,
     pollIntervalMs: POLL_INTERVAL_MS,
   };
